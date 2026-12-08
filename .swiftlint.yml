@@ -1,0 +1,18 @@
+included:
+  - Basket
+  - BasketTests
+
+disabled_rules:
+  - trailing_comma
+  - opening_brace
+
+opt_in_rules:
+  - closure_spacing
+  - empty_count
+  - first_where
+  - sorted_imports
+  - one_declaration_per_file
+
+line_length: 120
+identifier_name:
+  excluded: [id, x, y, w, h]

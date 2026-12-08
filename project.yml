@@ -1,0 +1,40 @@
+name: Basket
+options:
+  bundleIdPrefix: com.gabrielleveque
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"                 # ← this is where "Swift 6" is set
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"              # ad-hoc signing, no Apple account needed
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  Basket:
+    type: application
+    platform: macOS
+    sources: [Basket]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gabrielleveque.basket
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSUIElement: YES   # background app: no Dock icon
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  BasketTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [BasketTests]
+    dependencies:
+      - target: Basket
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Basket.app/Contents/MacOS/Basket"
+        BUNDLE_LOADER: "$(TEST_HOST)"

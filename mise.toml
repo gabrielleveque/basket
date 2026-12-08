@@ -1,0 +1,26 @@
+[tools]
+swiftformat = "0.61.1"
+swiftlint = "0.63.3"
+xcbeautify = "3.2.1"
+xcodegen = "2.45.4"
+
+[tasks.generate]
+run = "xcodegen generate --quiet"
+
+[tasks.build]
+depends = ["generate"]
+run = "set -o pipefail && xcodebuild -project Basket.xcodeproj -scheme Basket -configuration Debug -destination 'platform=macOS,arch=arm64' -derivedDataPath build build | xcbeautify --quiet"
+
+[tasks.run]
+depends = ["build"]
+run = "open build/Build/Products/Debug/Basket.app"
+
+[tasks.test]
+depends = ["generate"]
+run = "set -o pipefail && xcodebuild -project Basket.xcodeproj -scheme Basket -destination 'platform=macOS,arch=arm64' -derivedDataPath build test | xcbeautify --quiet"
+
+[tasks.format]
+run = "swiftformat ."
+
+[tasks.lint]
+run = "swiftlint lint --quiet"
