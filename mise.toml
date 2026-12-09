@@ -23,4 +23,4 @@ run = "set -o pipefail && xcodebuild -project Basket.xcodeproj -scheme Basket -d
 run = "swiftformat ."
 
 [tasks.lint]
-run = "swiftlint lint --quiet"
+run = "swiftlint lint --fix --quiet"
